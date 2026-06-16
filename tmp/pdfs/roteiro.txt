@@ -1,0 +1,375 @@
+Roteiro para Implementação do Programa de Desempenho de Motores
+                          Aeronáuticos
+        Na sequência serão apresentados os dados de entrada, as equações que devem ser
+implementadas, o ordenamento destas equações e os resultados de cada cálculo.
+        A parte inicial trata dos motores com propulsão a jato, turbojato, turbofan e ramjet. Primeiro
+no ponto de projeto e posteriormente fora do ponto de projeto. Por fim, em separado será abordado
+o motor turbo hélice.
+        O roteiro parte de dados de entrada que correspondem a um exemplo de um motor turbofan
+e são apresentados os resultados obtidos por cada equação para que se possa conferir a
+implementação passo passo.
+
+
+
+1) Ponto de projeto - Cálculo de Empuxo Específico e Consumo
+Específico
+1.1 - Entrada de dados
+
+- Entrar com os dados de Voo
+
+
+
+
+- Eficiência dos Componentes do motor
+
+
+
+
+- Dados termodinâmicos
+
+
+
+
+- Dados de operação
+
+
+
+
+Obs:
+- Se for um motor turbojato a razão de pressão no fan é 1 e a razão de passagem é zero.
+- Para o motor ramjet, fazer o mesmo procedimento do turbojato e ainda fazer fazer razão de pressão
+no compressor igual a 1.
+1.2 - Sequência de cálculos do componentes
+
+- Entrada de ar:
+
+
+
+
+- Fan
+
+
+
+
+- Bocal do Fan
+
+
+
+
+- Compressor
+
+
+
+
+- Câmara de combustão
+- Turbina do Compressor
+
+
+
+
+- Turbina do Fan
+
+
+
+
+- Pós queimador
+
+        Dados de entrada do pós queimador
+
+
+
+Obs: zero significa que não tem pós queimador (motores turbofan e ramjet) ou que ele está desativo,
+ou seja T06 = T05. Se for aportado um valor para aumento de temperatura, então T06 é igual a T05 mais
+o aumento de temperatura informado.
+
+ T06 = T05 + Aumento de temp.total no PQ
+- Bocal de gases quentes
+
+
+
+
+1.3 - Cálculo dos resultados Finais
+
+- Velocidade de Voo
+
+u  M .a  M . γ.R.T a
+
+Obs: para gama usar 1,4 e R igual a 288,3 m2/(s2.K)
+
+
+
+
+- Empuxo específico
+
+
+
+
+- Consumo específico
+
+TSFC  f (T/m
+             aH )
+
+Lembrando que:
+
+     m
+      f câmara  m
+                   f pósqueimador
+f                                     f câmara  f pós queimador
+                 m
+                  ar
+
+
+
+
+2) Ponto de projeto - Cálculo de Empuxo e Consumo de Combustível
+
+2.1) Informar a vazão de ar do motor a nível do mar - condição padrão (288,15 K e 101,30 kPa)
+
+                                                                       (dado de de entrada)
+
+Obs: se o motor estiver operando fora em condição diferente da padrão, a vazão de ar precisa ser
+corrigida.
+- Vazão de ar interna (gerador de gás) e externa de ar (bocal do fan)
+
+B m
+    a C /m
+           aH  m
+                  a C  B.m
+                            aH
+m
+ ar  m
+        aC  m
+               aH  m
+                      aH  m
+                             ar /(1  B)
+
+
+
+
+2.2) Cálculo de empuxo e do consumo de combustível
+
+Tm
+   a H .(T/m
+             aH )
+
+
+
+
+f m
+   f m
+       aH  m
+              f  f.m
+                      aH
+
+3) Fora do ponto de projeto
+3. 1 Ação inicial
+
+Entrar com a rotação normalizada do eixo do compressor (N2). O valor unitário significa que a rotação
+está no seu valor máximo, o que corresponde ao ponto de projeto no nosso caso.
+
+“Lembrar que %de N2 é a nossa “manete” para controlar o empuxo no
+modelo.
+
+%N2 = 1 (ponto de projeto - máxima rotação), 0,85 (redução de 15% da
+máxima rotação), 070 (redução de 30% da máxima rotação), por aí vai.
+
+3.2 Correções dos dados de entrada para o Fan
+
+- Rotação normalizada do eixo do Fan (N1):
+
+
+
+
+Obs: se %N2 = 1, %N1 tem que ser =1.
+
+- Fator de correção da razão de passagem do Fan
+
+
+
+
+B = Bponto de projeto. %B
+- Fator de correção de razão de pressão do FAN:
+
+
+
+
+Obs: nas equações acima, para calcular os coeficientes “A” e “C”, o valor de “B” é o da razão de
+passem corrigida e NÃO o fator de correção %B.
+
+Prf = Prfponto de projeto. %Prf
+
+- Eficiência do Fan
+
+
+
+ηf= ηfponto de projeto. %ηf
+
+3.3 Correções para os dados de entrada do compressor
+
+- Razão de pressão
+
+
+
+Prc = Prcponto de projeto. %Prc
+
+- Eficiência do compressor
+
+
+
+
+ηc= ηcponto de projeto. %ηc
+
+3.4 Correções para dados de entrada da câmara de combustão
+
+- Temperatura na saída da câmara de combustão
+
+
+
+
+T04= T04ponto de projeto. %T04
+
+- Eficiência da câmara de combustão
+
+
+
+
+ηb= ηbponto de projeto. %ηb
+
+3.5 -Eficiência da turbinas
+
+
+
+%N é igual a %N1 se for para turbina do eixo do compressor
+%N é igual a %N2 se for para turbina do eixo do fan
+
+ηt= ηtponto de projeto. %ηt
+3.5 Correção da vazão mássica que passa pelo interior do motor
+
+Vazões no ponto do projeto
+
+mar = vazão total = vazão que passa pelo interior do motor + vazão que passa pelo duto externo (bocal do fan) = maH + maC
+
+B = maC /maH razão de passagem
+
+Correção:
+
+
+
+
+mar = mar, ponto de projeto . %mar
+
+          mar
+maH =           (1+B)       Vazão de ar que passa pelo interior do motor corrigida
+
+maC = �. maH                 Vazão de ar pelo duto externo (boca do fan) corrigida
+
+
+Obs 1: para a razão de passagem do fan B agora deve ser valor corrigido anteriormente no item 3.2.
+
+Obs 2: se a simulação está acontecendo em situação de altitude, ou seja, fora da condição de referência
+ao nível do mar, primeiro deve-se fazer a correção de mar pela altitude, conforme equação 33 (dos
+slides) do item 2.1 do presente roteiro. Sobre o valor resultante da correção altitude sobre mar , deve-se
+então fazer a correção da rotação aplicando a fator (%ma ) apresentado.
+
+4) Modificações para simular motor turbo hélice
+
+          Os elementos anteriores a turbina livre ou de potência são calculados da mesma forma que
+para o motor turbojato. A pós a turbina que aciona o compressor, deve-se prever um módulo para
+turbina livre, que será responsável pelo cálculo da potência que será entregue para a hélice.
+
+4.1 Análise da turbina de livre (ou de potência)
+
+- Definir qual e a razão de expansão da turbina livre (ponto de projeto).
+
+  Prtl = p05/p06 (36)
+
+- Calcular o trabalho da turbina livre isentrópica.
+
+ Wtls = Cptls.(T05 – T06s) (38)
+
+- A temperatura de saída da turbina livre isentrópica é dada por:
+
+  T06s = T05.(p06/p05)((-1)/)   (37)
+
+- O trabalho da turbina livre real é calculado aplicando sua eficiência adiabática sobre o trabalho
+entrópico.
+
+  Wtl = tl.( Wtls)       (39)
+- Vazão de gases que passa pela turbina livre:
+
+ mtl = mar + mf = mar. (1+f)         (40)
+
+
+- Potência produzida:
+
+ Pottl = Wtl.mtl        (41)
+
+
+- Temperatura na saída da turbina livre:
+
+ T06 = T05 – (Wtl/Cptl)       (42)
+
+
+Obs: caso a pressão na saída da turbina livre P06 seja superior que a pressão atmosférica, então o
+motor terá capacidade de produzir empuxo pelo bocal. Daí calcula-se a velocidade de saída do bocal
+pela equação (28) e o empuxo produzido pelo bocal, seguindo o modelo do motor turbojato.
+
+4.2 Cálculos finais do motor turbo hélice
+
+
+- Potência da na saída da caixa de redução
+
+ Potg  .Pot tl
+          g
+
+
+
+O parâmetro g representa a eficiência da caixa de redução e deve ser um valor de entrada.
+
+- Empuxo produzido pela hélice
+
+        η pr .Pot g
+Tpr 
+                u
+
+O parâmetro pr representa a eficiência da hélice e deve ser um valor de entrada.
+
+- Consumo específico no eixo
+
+               m
+               f
+BSFC 
+              Pot tl
+
+
+- Consumo specífico equivalente
+
+
+                   m f
+EBSFC 
+               Pot tl  T.u
+
+4.2 Motor turbo hélice fora do ponto de projeto
+
+        Quando o motor estiver operando fora do ponto de projeto, todos os outros componentes
+com exceção da turbina livre, devem ser corrigidos da mesma forma como foram corridos para o
+motor turbojato, usando os mesmo polinômios.
+         Os parâmetros de entrada da turbina livre agora devem ser corrigidos para condição fora do
+ponto de projeto. Contudo, lembrar que a correção deve ser feita pela rotação N2 do gerador de gás,
+apesar da turbina estar com rotação N1. Isso dá-se pela condição operacional dos motores turbo-
+hélices de manterem constante a rotação da turbina livre.
+
+- Eficiência da turbina livre
+
+
+
+
+ηtl = ηtl-ponto de projeto. %ηPT
+
+- Razão de expansão da turbina livre
+
+
+
+
+Prtl = Prtl-ponto de projeto. %R.EXP.
+
